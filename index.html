@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base target="_self">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Happy 8 Months, My Little Mouse 🤍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +199,16 @@
   // reveal the "next" button once she opens the puzzle
   document.getElementById('startBtn').addEventListener('click',function(){
     setTimeout(function(){document.getElementById('next').classList.add('show')},600);
+  });
+</script>
+<script>
+  // Force internal pages (games/letter/movie) to open in the SAME tab, always.
+  document.querySelectorAll('a[href$=".html"]').forEach(function(a){
+    a.removeAttribute('target');
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.assign(a.getAttribute('href'));
+    });
   });
 </script>
 </body>

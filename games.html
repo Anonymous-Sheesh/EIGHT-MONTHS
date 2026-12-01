@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base target="_self">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>You're Doing So Good, Princess 🤍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,6 +219,16 @@
       b.textContent='Done playing? Open my letter →';
       b.classList.add('ready');
     },800);
+  });
+</script>
+<script>
+  // Force internal pages (games/letter/movie) to open in the SAME tab, always.
+  document.querySelectorAll('a[href$=".html"]').forEach(function(a){
+    a.removeAttribute('target');
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.assign(a.getAttribute('href'));
+    });
   });
 </script>
 </body>
