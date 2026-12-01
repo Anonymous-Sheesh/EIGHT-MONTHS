@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My Princess 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22314f;          /* deep blue fountain-pen ink */
+    --ink-soft:#3a4767;
+    --paper:#fdfbf7;
+    --gold:#d4af37;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:#0a0a0a;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:70px 18px 90px;overflow-x:hidden;position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* a pool of warm candlelight where the letter rests */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 35%, rgba(212,175,55,.10), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 50%, rgba(0,0,0,.9));
+  }
+
+  .intro{
+    position:fixed;top:24px;left:0;right:0;text-align:center;z-index:2;
+    font-family:'Playfair Display',serif;font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;
+    color:var(--gold);opacity:0;animation:fade 2s ease .3s forwards;padding-left:.5em;
+  }
+
+  .paper{
+    position:relative;z-index:1;width:100%;max-width:700px;
+    padding:70px 64px 60px;
+    color:var(--ink);
+    font-family:'Caveat',cursive;font-size:1.62rem;line-height:1.55;
+    background-color:var(--paper);
+    background-image:
+      /* fold crease across the middle */
+      linear-gradient(180deg,transparent 49.6%,rgba(120,95,60,.10) 50%,rgba(255,255,255,.6) 50.3%,transparent 50.8%),
+      /* vertical fold */
+      linear-gradient(90deg,transparent 49.7%,rgba(120,95,60,.06) 50%,transparent 50.4%),
+      /* aged, uneven toning */
+      radial-gradient(ellipse at 12% 8%, rgba(196,160,100,.16), transparent 45%),
+      radial-gradient(ellipse at 92% 96%, rgba(180,140,85,.18), transparent 45%),
+      radial-gradient(ellipse at 85% 15%, rgba(220,200,160,.12), transparent 40%),
+      /* paper fibre noise */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    border-radius:2px 255px 3px 25px / 255px 5px 225px 3px;
+    box-shadow:
+      inset 0 0 70px rgba(160,120,60,.20),
+      inset 0 0 6px rgba(120,90,50,.25),
+      0 2px 3px rgba(0,0,0,.4),
+      0 30px 70px rgba(0,0,0,.75),
+      0 0 120px rgba(212,175,55,.06);
+    transform:rotate(-.6deg);
+    transform-origin:top center;
+    opacity:0;
+    animation:unfold 2.2s cubic-bezier(.2,.75,.2,1) .5s forwards;
+  }
+  /* a second sheet peeking underneath */
+  .paper::before{
+    content:"";position:absolute;inset:6px -8px -10px 10px;z-index:-1;
+    background:#efe9dd;border-radius:225px 3px 255px 2px / 4px 225px 3px 255px;
+    transform:rotate(1.6deg);box-shadow:0 20px 50px rgba(0,0,0,.6);
+  }
+  @keyframes unfold{
+    0%{opacity:0;transform:perspective(1200px) rotateX(18deg) translateY(30px) rotate(-.6deg) scaleY(.94)}
+    100%{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0) rotate(-.6deg) scaleY(1)}
+  }
+  @keyframes fade{to{opacity:.85}}
+
+  .meta{
+    text-align:right;font-size:1.35rem;color:var(--ink-soft);margin-bottom:26px;
+  }
+  .greeting{
+    font-size:2.15rem;font-weight:600;line-height:1.3;margin-bottom:26px;
+  }
+  .paper p{margin-bottom:22px;text-indent:1.6em}
+  .paper p.noindent{text-indent:0}
+  .ink-heavy{font-weight:600}
+
+  /* handwriting reveal, paragraph by paragraph */
+  .w{opacity:0;animation:write 1.6s ease forwards}
+  @keyframes write{from{opacity:0;filter:blur(2px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
+
+  .closing{margin-top:34px;font-size:1.75rem}
+  .name{
+    font-size:3.1rem;font-weight:700;line-height:1;margin-top:4px;
+    transform:rotate(-4deg);display:inline-block;margin-left:22px;
+  }
+  .ps{
+    margin-top:22px;font-size:1.3rem;color:var(--ink-soft);text-indent:0!important;
+  }
+
+  /* ------- WAX SEAL ------- */
+  .seal-wrap{text-align:center;margin-top:46px}
+  .seal{
+    display:inline-flex;flex-direction:column;align-items:center;gap:14px;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  .wax{
+    position:relative;width:118px;height:118px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:48% 52% 46% 54% / 53% 47% 55% 45%;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,150,150,.45), transparent 26%),
+      radial-gradient(circle at 50% 50%, #9e1b24 0%, #7c111a 55%, #560a10 100%);
+    box-shadow:
+      inset -6px -8px 14px rgba(0,0,0,.45),
+      inset 5px 6px 10px rgba(255,120,120,.25),
+      0 6px 14px rgba(60,0,5,.45),
+      0 2px 3px rgba(0,0,0,.4);
+    transform:rotate(-8deg);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;
+  }
+  /* uneven drips of wax around the edge */
+  .wax::before{
+    content:"";position:absolute;inset:-7px;z-index:-1;
+    border-radius:42% 58% 52% 48% / 56% 44% 58% 42%;
+    background:#7a1019;
+    box-shadow:inset 0 0 8px rgba(0,0,0,.4),0 4px 10px rgba(60,0,5,.35);
+  }
+  /* pressed inner ring */
+  .wax::after{
+    content:"";position:absolute;inset:14px;border-radius:50%;
+    border:2px solid rgba(40,0,4,.35);
+    box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,140,140,.25);
+  }
+  .mono{
+    position:relative;z-index:1;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:1.9rem;letter-spacing:.02em;
+    color:#d9a2a0;
+    text-shadow:-1px -1px 0 rgba(0,0,0,.5),1px 1px 0 rgba(255,170,170,.25);
+  }
+  .mono small{font-size:1rem;vertical-align:middle;margin:0 2px}
+  .seal-label{
+    font-family:'Caveat',cursive;font-size:1.65rem;font-weight:600;color:var(--ink);
+    border-bottom:1.5px solid rgba(34,49,79,.35);padding-bottom:2px;
+  }
+  .seal:hover .wax,.seal:focus-visible .wax{
+    transform:rotate(0) scale(1.06);
+    box-shadow:inset -6px -8px 14px rgba(0,0,0,.45),inset 5px 6px 10px rgba(255,120,120,.25),0 10px 24px rgba(120,0,10,.5),0 0 30px rgba(212,175,55,.25);
+  }
+  .seal:focus-visible{outline:none}
+
+  @media (max-width:600px){
+    body{padding:62px 10px 70px}
+    .paper{padding:52px 26px 46px;font-size:1.42rem;line-height:1.5;transform:rotate(-.3deg);
+      border-radius:2px 120px 3px 18px / 120px 5px 110px 3px}
+    .paper::before{inset:4px -4px -7px 6px}
+    .greeting{font-size:1.8rem}
+    .paper p{text-indent:1.1em}
+    .name{font-size:2.6rem}
+    .wax{width:104px;height:104px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important}
+  }
+</style>
+</head>
+<body>
+  <div class="intro">Chapter III &nbsp;·&nbsp; of IV</div>
+
+  <article class="paper">
+    <div class="meta w" style="animation-delay:1.6s">eight months ♡</div>
+
+    <div class="greeting w" style="animation-delay:2.1s">My Dearest Rameen,<br>My Little Mouse, My Princess,</div>
+
+    <p class="w" style="animation-delay:2.8s">Eight months. 244 days. And I swear, it feels like I’ve known your soul my entire life. I know I had an exam, and I know I couldn’t do something massive this time. I sat there, exhausted, and all I could think about was you. How do I even begin to put into words what you mean to me? I built this because I need you to know that even when I’m stressed, even when my mind is miles away, <span class="ink-heavy">you are the only thing that brings me back.</span></p>
+
+    <p class="w" style="animation-delay:3.6s">I also need to say I’m sorry. I know I can be harsh. I know I can be stubborn and say stupid things when my mind is elsewhere. I know I don’t always get it right, and I know I’ve hurt you before. But I need you to understand that my love for you is unconditional. It’s not based on perfect days or easy moments. It’s based on the fact that you are the best thing that has ever happened to me. <span class="ink-heavy">You are the woman I want to marry.</span> You are the woman I want to build a future with.</p>
+
+    <p class="w" style="animation-delay:4.4s">I love the way you trust me. I love the way you give yourself to me, completely and fearlessly. Every time you show me what’s mine, it engraves you deeper into my soul. It makes me realize how lucky I am that out of every man in the world, you chose me. <span class="ink-heavy">You are my peace. You are my whole world.</span></p>
+
+    <p class="w" style="animation-delay:5.2s">Thank you for loving me when I'm hard to love. Thank you for being my little mouse. Happy 8 months, my love. I am so proud of us. I am so proud to call you mine.</p>
+
+    <p class="w" style="animation-delay:6s">Now... put your phone down, get comfortable, and let’s go watch our movie. I love you more than words could ever describe.</p>
+
+    <div class="w" style="animation-delay:6.8s">
+      <div class="closing">Forever yours,</div>
+      <div class="name">Ibad</div>
+    </div>
+
+    <div class="seal-wrap w" style="animation-delay:7.8s">
+      <a class="seal" href="movie.html" target="_blank" aria-label="Ready for our Movie?">
+        <span class="wax"><span class="mono">R<small>&amp;</small>I</span></span>
+        <span class="seal-label">Ready for our Movie?</span>
+      </a>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy 8 Months, My Little Mouse 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --gold:#d4af37;
+    --gold-dim:rgba(212,175,55,.28);
+    --text:#ece6da;
+    --muted:#a39d92;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:var(--bg);color:var(--text);
+    font-family:'Lora',Georgia,serif;
+    display:flex;align-items:center;justify-content:center;
+    padding:40px 18px;overflow-x:hidden;position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* candle-light glow + wine shadow */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% -5%, rgba(212,175,55,.13), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 50% 112%, rgba(110,14,26,.28), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.85));
+  }
+  /* film grain */
+  body::after{
+    content:"";position:fixed;inset:-50%;pointer-events:none;z-index:0;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dust{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .dust span{
+    position:absolute;bottom:-10px;border-radius:50%;
+    background:radial-gradient(circle,#f3d978 0%,rgba(212,175,55,0) 70%);
+    animation:float linear infinite;opacity:0;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    10%{opacity:.8}
+    90%{opacity:.5}
+    100%{transform:translateY(-110vh) translateX(40px);opacity:0}
+  }
+
+  .card{
+    position:relative;z-index:1;width:100%;max-width:640px;
+    padding:60px 48px 54px;text-align:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid var(--gold-dim);border-radius:24px;
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 60px rgba(212,175,55,.05),inset 0 1px 0 rgba(255,255,255,.07);
+    opacity:0;animation:rise 2.6s cubic-bezier(.2,.7,.2,1) .2s forwards;
+  }
+  .card::before{
+    content:"";position:absolute;inset:11px;border:1px solid rgba(212,175,55,.11);
+    border-radius:17px;pointer-events:none;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+
+  .f{opacity:0;animation:fadeUp 1.6s ease forwards}
+  .d1{animation-delay:.9s}.d2{animation-delay:1.3s}.d3{animation-delay:1.8s}
+  .d4{animation-delay:2.3s}.d5{animation-delay:2.8s}.d6{animation-delay:3.3s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .chapter{
+    font-family:'Playfair Display',serif;font-size:.7rem;letter-spacing:.5em;
+    text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:22px;
+    padding-left:.5em;
+  }
+  h1{
+    font-family:'Playfair Display',serif;font-weight:400;
+    font-size:clamp(2.1rem,6.4vw,3.15rem);line-height:1.14;color:var(--gold);
+    text-shadow:0 0 28px rgba(212,175,55,.25);
+  }
+  h1 em{font-style:italic;color:#f1d98a}
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:26px auto;color:var(--gold);font-size:.8rem;
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;width:70px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .sub{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:clamp(1.08rem,3.3vw,1.32rem);line-height:1.6;color:#f2ece0;
+    max-width:500px;margin:0 auto 22px;
+  }
+  .body{
+    font-size:1.02rem;line-height:1.95;color:var(--muted);
+    max-width:490px;margin:0 auto 38px;
+  }
+
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:17px 36px;border-radius:999px;overflow:hidden;
+    font-family:'Playfair Display',serif;font-size:.86rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);text-decoration:none;cursor:pointer;
+    border:1px solid var(--gold);
+    background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.02));
+    box-shadow:0 0 0 rgba(212,175,55,0);
+    transition:all .5s cubic-bezier(.2,.7,.2,1);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn::after{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,240,200,.35),transparent);
+    transform:skewX(-20deg);animation:shine 4.5s ease-in-out 3.5s infinite;
+  }
+  @keyframes shine{0%{left:-120%}35%,100%{left:160%}}
+  .btn:hover,.btn:focus-visible{
+    background:var(--gold);color:#0a0a0a;outline:none;
+    box-shadow:0 0 32px rgba(212,175,55,.45);transform:translateY(-2px);
+  }
+
+  .next{
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height 1.2s ease,opacity 1.4s ease .2s,margin 1s ease;
+  }
+  .next.show{max-height:260px;opacity:1;margin-top:34px}
+  .hint{font-style:italic;font-size:.9rem;color:#8d877c;margin-bottom:16px}
+
+  .sig{
+    margin-top:40px;font-family:'Playfair Display',serif;font-style:italic;
+    font-size:.9rem;color:rgba(212,175,55,.55);letter-spacing:.05em;
+  }
+
+  @media (max-width:520px){
+    body{padding:28px 14px}
+    .card{padding:48px 26px 44px;border-radius:20px}
+    .card::before{inset:8px;border-radius:14px}
+    .btn{width:100%;padding:17px 20px;font-size:.8rem;letter-spacing:.16em}
+    .ornament::before,.ornament::after{width:46px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
+    .dust{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="dust" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="chapter f d1">Chapter I &nbsp;·&nbsp; of IV</div>
+
+    <h1 class="f d2">Happy 8 Months,<br><em>My Little Mouse</em></h1>
+
+    <div class="ornament f d3">♥</div>
+
+    <p class="sub f d3">I had an exam, so I couldn't do something massive. But I built this for you. Are you ready to play?</p>
+
+    <p class="body f d4">Before we watch our movie tonight, I have a few things planned for us. Follow the path, complete the tasks, and let me remind you exactly how much you mean to me.</p>
+
+    <div class="f d5">
+      <!-- ============================================================
+           PASTE YOUR TANGGLE.IO PUZZLE LINK BELOW (replace the href)
+           ============================================================ -->
+      <a id="startBtn" class="btn" href="https://tanggle.io/" target="_blank" rel="noopener">
+        Start: Play Our Puzzle
+      </a>
+
+      <!-- Appears after she opens the puzzle, so she can continue the journey -->
+      <div class="next" id="next">
+        <p class="hint">Finished the puzzle, princess? Come back to this tab.</p>
+        <a class="btn" href="games.html" target="_blank">I Did It &nbsp;→</a>
+      </div>
+    </div>
+
+    <div class="sig f d6">— yours, always</div>
+  </main>
+
+<script>
+  // drifting gold dust
+  (function(){
+    var box=document.querySelector('.dust');
+    var n=window.innerWidth<600?14:24;
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      var size=2+Math.random()*4;
+      s.style.width=s.style.height=size+'px';
+      s.style.left=Math.random()*100+'%';
+      s.style.animationDuration=(14+Math.random()*18)+'s';
+      s.style.animationDelay=(Math.random()*16)+'s';
+      box.appendChild(s);
+    }
+  })();
+  // reveal the "next" button once she opens the puzzle
+  document.getElementById('startBtn').addEventListener('click',function(){
+    setTimeout(function(){document.getElementById('next').classList.add('show')},600);
+  });
+</script>
+</body>
+</html>
